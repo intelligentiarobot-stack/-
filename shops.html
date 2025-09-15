@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محارب الغلاء - المتاجر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --secondary-bg: #f8f9fa;
+            --border-color: #e0e0e0;
+            --accent-color: #000000;
+            --button-hover: #333333;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --secondary-bg: #1e1e1e;
+            --border-color: #333333;
+            --accent-color: #ffffff;
+            --button-hover: #cccccc;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-color);
+            border-bottom: 2px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background-color: var(--button-hover);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--text-color), var(--button-hover));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Shops Section */
+        .shops-section {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .shop-card {
+            background-color: var(--secondary-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--button-hover));
+        }
+
+        .shop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .shop-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .shop-icon {
+            font-size: 3rem;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shop-title {
+            flex: 1;
+        }
+
+        .shop-title h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .shop-subtitle {
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .shop-info {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            width: 30px;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .info-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: var(--accent-color);
+        }
+
+        .info-content p {
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--accent-color);
+            border-radius: 25px;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background-color: transparent;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        .contact-btn.whatsapp {
+            background-color: #25D366;
+            border-color: #25D366;
+            color: white;
+        }
+
+        .contact-btn.whatsapp:hover {
+            background-color: #128C7E;
+            border-color: #128C7E;
+        }
+
+        /* Map Section */
+        .map-section {
+            margin: 4rem 0;
+            padding: 2rem;
+            background-color: var(--secondary-bg);
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .map-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .map-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary-bg), var(--border-color));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .map-placeholder .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Opening Hours */
+        .hours-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .hours-card {
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+        }
+
+        .hours-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 500;
+        }
+
+        .time {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-bg);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+            border-top: 2px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--button-hover);
+        }
+
+        .footer-bottom {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-color);
+                padding: 1rem;
+                border-top: 1px solid var(--border-color);
+                gap: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .shops-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .shop-card {
+                padding: 2rem;
+            }
+
+            .shops-section {
+                padding: 1rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .contact-btn {
+                justify-content: center;
+            }
+
+            .map-section {
+                padding: 1rem;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .hours-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 2rem 1rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .shop-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .shop-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .map-container {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">محارب الغلاء</a>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="videos.html">الفيديوهات</a></li>
+                    <li><a href="shops.html" class="active">المتاجر</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="theme-toggle" id="theme-toggle" title="تبديل المظهر">
+                    🌙
+                </button>
+                <button class="mobile-menu-toggle" id="mobile-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>🏪 متاجرنا</h1>
+            <p>زوروا متجرينا الفيزيائيين للاطلاع على جميع المنتجات المتوفرة. خدمة مميزة وأسعار منافسة في انتظاركم!</p>
+        </section>
+
+        <!-- Shops Grid -->
+        <section class="shops-section">
+            <div class="shops-grid">
+                <!-- Shop 1 -->
+                <div class="shop-card">
+                    <div class="shop-header">
+                        <div class="shop-icon">🏬</div>
+                        <div class="shop-title">
+                            <h3>المتجر الأول</h3>
+                            <div class="shop-subtitle">الفرع الرئيسي - وسط المدينة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="shop-info">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <h4>العنوان</h4>
+                                <p>شارع محمد الخامس، حي المحطة<br>طنجة 90000، المغرب</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-content">
+                                <h4>الهاتف</h4>
+                                <p direction="ltr">+212 6 12 34 56 78</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-content">
+                                <h4>ساعات العمل</h4>
+                                <p>يومياً من 9:00 إلى 20:00<br>الجمعة مغلق من 12:00 إلى 14:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">🎯</div>
+                            <div class="info-content">
+                                <h4>التخصص</h4>
+                                <p>أحذية رياضية وكاجوال، ملابس رجالية ونسائية، إكسسوارات</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-buttons">
+                        <a href="https://wa.me/212612345678" class="contact-btn whatsapp" target="_blank">
+                            💬 واتساب
+                        </a>
+                        <a href="tel:+212612345678" class="contact-btn">
+                            📞 اتصال مباشر
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shop 2 -->
+                <div class="shop-card">
+                    <div class="shop-header">
+                        <div class="shop-icon">🏪</div>
+                        <div class="shop-title">
+                            <h3>المتجر الثاني</h3>
+                            <div class="shop-subtitle">الفرع الجديد - حي السلام</div>
+                        </div>
+                    </div>
+                    
+                    <div class="shop-info">
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <h4>العنوان</h4>
+                                <p>طريق الرباط، حي السلام<br>طنجة 90010، المغرب</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div class="info-content">
+                                <h4>الهاتف</h4>
+                                <p direction="ltr">+212 6 87 65 43 21</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div class="info-content">
+                                <h4>ساعات العمل</h4>
+                                <p>يومياً من 10:00 إلى 21:00<br>الجمعة مغلق من 12:30 إلى 14:30</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">🎯</div>
+                            <div class="info-content">
+                                <h4>التخصص</h4>
+                                <p>أحذية كلاسيكية وأنيقة، ملابس أطفال، حقائب وحافظات</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-buttons">
+                        <a href="https://wa.me/212687654321" class="contact-btn whatsapp" target="_blank">
+                            💬 واتساب
+                        </a>
+                        <a href="tel:+212687654321" class="contact-btn">
+                            📞 اتصال مباشر
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opening Hours Section -->
+            <div class="hours-section">
+                <div class="hours-card">
+                    <h3>⏰ أوقات العمل - المتجر الأول</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">الاثنين</span><span class="time">9:00 - 20:00</span></li>
+                        <li><span class="day">الثلاثاء</span><span class="time">9:00 - 20:00</span></li>
+                        <li><span class="day">الأربعاء</span><span class="time">9:00 - 20:00</span></li>
+                        <li><span class="day">الخميس</span><span class="time">9:00 - 20:00</span></li>
+                        <li><span class="day">الجمعة</span><span class="time">9:00 - 12:00 | 14:00 - 20:00</span></li>
+                        <li><span class="day">السبت</span><span class="time">9:00 - 20:00</span></li>
+                        <li><span class="day">الأحد</span><span class="time">10:00 - 19:00</span></li>
+                    </ul>
+                </div>
+                
+                <div class="hours-card">
+                    <h3>⏰ أوقات العمل - المتجر الثاني</h3>
+                    <ul class="hours-list">
+                        <li><span class="day">الاثنين</span><span class="time">10:00 - 21:00</span></li>
+                        <li><span class="day">الثلاثاء</span><span class="time">10:00 - 21:00</span></li>
+                        <li><span class="day">الأربعاء</span><span class="time">10:00 - 21:00</span></li>
+                        <li><span class="day">الخميس</span><span class="time">10:00 - 21:00</span></li>
+                        <li><span class="day">الجمعة</span><span class="time">10:00 - 12:30 | 14:30 - 21:00</span></li>
+                        <li><span class="day">السبت</span><span class="time">10:00 - 21:00</span></li>
+                        <li><span class="day">الأحد</span><span class="time">11:00 - 20:00</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-header">
+                    <h2>🗺️ موقعنا على الخريطة</h2>
+                    <p>يمكنكم العثور علينا بسهولة باستخدام الخريطة أدناه</p>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="icon">🗺️</div>
+                        <p><strong>خريطة Google Maps</strong></p>
+                        <p>يمكن إدراج خريطة تفاعلية هنا<br>تظهر موقع المتجرين في طنجة</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                            استبدل هذا القسم بـ iframe من Google Maps
+                        </p>
+                    </div>
+                    <!-- Uncomment and replace with actual Google Maps embed -->
+                    <!-- 
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=..."
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="videos.html">الفيديوهات</a>
+                <a href="shops.html">المتاجر</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 محارب الغلاء. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        navMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.shop-card, .hours-card, .map-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Shop card hover effects
+        document.querySelectorAll('.shop-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Contact button click tracking (optional)
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Add analytics or tracking here if needed
+                console.log('Contact button clicked:', btn.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
